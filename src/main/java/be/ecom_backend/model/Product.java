@@ -22,5 +22,6 @@ public class Product {
     private double price;
     private int countInStock;
     private String category;
+    @Column(columnDefinition = "text")
     private String description;
 }

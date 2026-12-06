@@ -47,8 +47,11 @@ public class SecurityConfig {
                         new AntPathRequestMatcher("/api/products/categories", "GET"),
                         new RegexRequestMatcher("/api/products/\\d+", "GET"),
                         new AntPathRequestMatcher("/api/products/check-products-quantity", "POST"),
-                        new AntPathRequestMatcher("/api/search")
+                        new AntPathRequestMatcher("/api/search/**", "GET")
                     ).permitAll();
+                    auth.requestMatchers( new AntPathRequestMatcher( "/api/embedded-search", "GET")).permitAll();
+                    // Let Spring Boot's error page through so real errors (400/500) aren't masked as 401.
+                    auth.requestMatchers(new AntPathRequestMatcher("/error")).permitAll();
                     // Admin operations (list, create, update, delete, image upload) require a valid JWT.
                     auth.anyRequest().authenticated();
                 })
