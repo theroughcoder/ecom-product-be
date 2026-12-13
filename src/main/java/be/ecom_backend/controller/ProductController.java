@@ -2,6 +2,7 @@ package be.ecom_backend.controller;
 
 import be.ecom_backend.dto.request.ProductRequest;
 import be.ecom_backend.dto.request.ProductValidateStockRequest;
+import be.ecom_backend.dto.response.CategoryCountResponse;
 import be.ecom_backend.dto.response.ProductResponse;
 import be.ecom_backend.dto.response.SearchResponseDto;
 import be.ecom_backend.model.Product;
@@ -25,6 +26,12 @@ public class ProductController {
     @GetMapping("/categories")
     public List<String> getCategories() {
         return prod.getCategories();
+    }
+
+    // Not in SecurityConfig's public list, so it requires a valid JWT like the other admin routes.
+    @GetMapping("/category-counts")
+    public List<CategoryCountResponse> getCategoryCounts() {
+        return prod.getCategoryCounts();
     }
 
     @GetMapping("/admin")

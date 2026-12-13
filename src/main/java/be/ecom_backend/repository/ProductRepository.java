@@ -1,5 +1,6 @@
 package be.ecom_backend.repository;
 
+import be.ecom_backend.dto.response.CategoryCountResponse;
 import be.ecom_backend.model.Product;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +17,10 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
 
     @Query("SELECT DISTINCT p.category FROM Product p WHERE p.category IS NOT NULL")
     List<String> findDistinctCategories();
+
+    @Query("SELECT new be.ecom_backend.dto.response.CategoryCountResponse(p.category, COUNT(p)) " +
+           "FROM Product p WHERE p.category IS NOT NULL GROUP BY p.category ORDER BY p.category")
+    List<CategoryCountResponse> countProductsByCategory();
 
     @Query("SELECT p FROM Product p WHERE " +
             "(:query = 'all' OR LOWER(p.name) LIKE LOWER(CONCAT('%', :query, '%'))) AND " +

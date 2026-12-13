@@ -2,6 +2,7 @@ package be.ecom_backend.service;
 
 import be.ecom_backend.dto.request.ProductRequest;
 import be.ecom_backend.dto.request.ProductValidateStockRequest;
+import be.ecom_backend.dto.response.CategoryCountResponse;
 import be.ecom_backend.dto.response.ProductResponse;
 import be.ecom_backend.dto.response.SearchResponseDto;
 import be.ecom_backend.model.OrderItem;
@@ -37,6 +38,10 @@ public class ProductService {
 
     public List<String> getCategories() {
         return productRepository.findDistinctCategories();
+    }
+
+    public List<CategoryCountResponse> getCategoryCounts() {
+        return productRepository.countProductsByCategory();
     }
 
     public SearchResponseDto<ProductResponse> getAdminProducts(int page) {
